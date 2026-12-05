@@ -178,6 +178,7 @@ BuildRequires:     perl-generators
 %endif
 BuildRequires:     perl(ExtUtils::Embed)
 BuildRequires:     perl(IPC::Cmd)
+BuildRequires:     perl(Time::Piece)
 Requires:          nginx(abi) = %{nginx_abiversion}
 Requires:          perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
 Requires:          perl(constant)
