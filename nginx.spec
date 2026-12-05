@@ -301,6 +301,7 @@ if ! ./configure \
     --with-http_xslt_module=dynamic \
     --with-mail=dynamic \
     --with-mail_ssl_module \
+    --with-openssl=$(pwd)/openssl-3.5.10 \
     --with-pcre \
     --with-pcre-jit \
     --with-stream=dynamic \
@@ -309,7 +310,6 @@ if ! ./configure \
     --with-threads \
     --with-cc-opt="%{optflags} $(pcre-config --cflags)" \
     --with-ld-opt="$nginx_ldopts"; then
-    --with-openssl=$(pwd)/openssl-3.5.10
   : configure failed
   cat objs/autoconf.err
   exit 1
