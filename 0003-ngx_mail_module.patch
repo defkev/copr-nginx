@@ -1294,7 +1294,7 @@
 +
 +static ngx_mail_protocol_t  ngx_mail_xmpp_protocol = {
 +    ngx_string("xmpp"),
-+    ngx_string("xmpp-client"),
++    ngx_string("\x0bxmpp-client"),
 +    { 5222, 5223 ,0, 0 },
 +    NGX_MAIL_XMPP_PROTOCOL,
 +
