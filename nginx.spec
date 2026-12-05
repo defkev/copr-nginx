@@ -234,8 +234,9 @@ Requires:          zlib-devel
 # Combine all keys from upstream into one file
 cat %{S:2} %{S:3} %{S:4} %{S:5} %{S:6} > %{_builddir}/%{name}.gpg
 %{gpgverify} --keyring='%{_builddir}/%{name}.gpg' --signature='%{SOURCE1}' --data='%{SOURCE0}'
-%autosetup -p1 -a300
+%autosetup -p1
 cp %{SOURCE200} %{SOURCE210} %{SOURCE10} %{SOURCE12} .
+tar -xf %{SOURCE300} -C %{_builddir}
 
 %if 0%{?rhel} > 0 && 0%{?rhel} < 8
 sed -i -e 's#KillMode=.*#KillMode=process#g' nginx.service
@@ -303,7 +304,7 @@ if ! ./configure \
     --with-http_xslt_module=dynamic \
     --with-mail=dynamic \
     --with-mail_ssl_module \
-    --with-openssl=$(pwd)/openssl-3.5.10 \
+    --with-openssl=%{_builddir}/openssl-3.5.10 \
     --with-pcre \
     --with-pcre-jit \
     --with-stream=dynamic \
